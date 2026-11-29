@@ -194,6 +194,11 @@ footer{text-align:center;color:#d9a7b4;font-size:12px;margin-top:22px;line-heigh
       <p data-t="lead"></p>
       <div class="chips"><span class="chip" data-t="c1"></span><span class="chip" data-t="c2"></span><span class="chip" data-t="c3"></span><span class="chip" data-t="c4"></span></div>
     </div>
+    <div class="resume hide" id="last">
+      <b data-t="lastH"></b>
+      <p class="muted" style="margin-top:4px" id="last-info"></p>
+      <div class="nav" style="margin-top:10px"><button class="btn" id="last-go" data-t="lastGo"></button></div>
+    </div>
     <div class="resume hide" id="resume">
       <b data-t="resH"></b>
       <p class="muted" style="margin-top:4px" id="resume-info"></p>
@@ -319,6 +324,7 @@ const T = {
     sheetHelp: 'Тандаган жообуңузга дал келген тегерекчени боёңуз <span class="ex"><i class="f"></i></span>. Ката кетирдим деп ойлосоңуз, туура жооптун ордун чарчы менен белгилеңиз <span class="ex"><i class="sq"></i></span> — башка тамганы басыңыз. Жоопту <b>БИР ГАНА ЖОЛУ</b> оңдогонго болот. Суроонун номери менен жооп барагындагы номердин дал келишин текшерип туруңуз.',
     noFix: n => `№${n}: жооп бир жолу оңдолду — экинчи жолу оңдоого болбойт.`, bookNote: 'Бул — тест дептери. Жоопту төмөнкү жооп барагына белгилеңиз.',
     resH: 'Бүтпөй калган тест бар', resInfo: (sec, n, m) => `${sec} · жооп берилди: ${n} / ${m}`, resGo: 'Улантуу', resNo: 'Жаңыдан баштоо',
+    lastH: 'Сиздин акыркы жыйынтыгыңыз', lastInfo: (d, sc) => `${d} · ${sc} балл`, lastGo: 'Жыйынтыкты көрүү',
     formTitle: 'Тестти баштоо үчүн анкетаны толтуруңуз', formSub: 'Жыйынтыкты жана каталардын талдоосун менеджер WhatsApp аркылуу жөнөтөт.',
     fName: 'Атыңыз', fPhone: 'Телефон номериңиз (WhatsApp)', fClass: 'Канчанчы класстасыз?', grad: 'Бүтүрдүм', fRegion: 'Облус', fCity: 'Шаар / айыл', fLang: 'Тест тили',
     agree: 'Маалыматтарымды NOVA Up менеджери мени менен байланышуу үчүн колдонушуна макулмун.', start: 'Тестти баштоо →',
@@ -347,6 +353,7 @@ const T = {
     sheetHelp: 'Закрасьте кружок, соответствующий выбранному ответу <span class="ex"><i class="f"></i></span>. Если считаете, что ошиблись, отметьте правильный, на Ваш взгляд, ответ квадратиком <span class="ex"><i class="sq"></i></span> — нажмите другую букву. Исправлять ответ можно <b>ТОЛЬКО ОДИН РАЗ</b>. Сверяйте номер вопроса и номер на листе ответов.',
     noFix: n => `№${n}: ответ уже исправлен — второй раз исправить нельзя.`, bookNote: 'Это тетрадь теста. Ответ отмечайте на листе ответов внизу.',
     resH: 'Есть незаконченный тест', resInfo: (sec, n, m) => `${sec} · отвечено: ${n} из ${m}`, resGo: 'Продолжить', resNo: 'Начать заново',
+    lastH: 'Ваш последний результат', lastInfo: (d, sc) => `${d} · ${sc} баллов`, lastGo: 'Открыть результат',
     formTitle: 'Заполните анкету, чтобы начать тест', formSub: 'Результат и разбор ошибок менеджер пришлёт в WhatsApp.',
     fName: 'Ваше имя', fPhone: 'Номер телефона (WhatsApp)', fClass: 'В каком вы классе?', grad: 'Выпускник', fRegion: 'Область', fCity: 'Город / село', fLang: 'Язык теста',
     agree: 'Согласен(на), что менеджер NOVA Up свяжется со мной по указанным данным.', start: 'Начать тест →',
@@ -401,6 +408,8 @@ const RUN = 'ort_run_v2';
 function save() { try { const { timer, armed, ...d } = st; localStorage.setItem(RUN, JSON.stringify(d)); } catch (e) {} }
 function load() { try { return JSON.parse(localStorage.getItem(RUN) || 'null'); } catch (e) { return null; } }
 const clearRun = () => { try { localStorage.removeItem(RUN); } catch (e) {} };
+const LAST = 'ort_last_v1';  // последний завершённый тест: чтобы ученик мог снова открыть свой результат
+function loadLast() { try { return JSON.parse(localStorage.getItem(LAST) || 'null'); } catch (e) { return null; } }
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const tx = v => v == null ? '' : typeof v === 'string' ? v : (v[st.tl] ?? v.ru ?? '');
@@ -419,7 +428,7 @@ function applyUI() {
   r.innerHTML = `<option value="">${T[ui].pick}</option>` + T[ui].regions.map((x, i) => `<option value="${T.ky.regions[i]}">${x}</option>`).join('');
   r.selectedIndex = Math.max(cur, 0);
   document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === ui));
-  if (!$('#s-form').classList.contains('hide')) resumeCard();
+  if (!$('#s-form').classList.contains('hide')) { resumeCard(); lastCard(); }
   if (!$('#s-intro').classList.contains('hide')) showIntro();
   if (!$('#s-q').classList.contains('hide')) renderQ();
   if (!$('#s-res').classList.contains('hide')) results(true);
@@ -628,6 +637,7 @@ function results(rerender) {
   }).join('') : `<p>${t.noMist}</p>`;
   if (!rerender) {
     st.phase = 'done'; clearRun();
+    try { localStorage.setItem(LAST, JSON.stringify({ tl: st.tl, mode: st.mode, ans: st.ans, used: st.used, score, at: Date.now() })); } catch (e) {}
     const errs = secs().map(x => { const nums = wrong.filter(w => w.s === x).map(w => w.a === undefined ? `${w.i + 1}(пусто)` : `${w.i + 1}`); return nums.length ? `${x.id}: ${nums.join(', ')}` : ''; }).filter(Boolean).join(' | ');
     sendLead({ stage: 'результат', progress: 'завершён', ort_score: score, passed: score >= 110 ? 'да' : 'нет', percentile: pct, correct: `${ok}/${n}`, answered: `${Object.keys(st.ans).length}/${n}`,
       sections: per.join('; '), sec_minutes: secs().map(x => `${x.id} ${st.used[x.id] ?? mins(x)}/${mins(x)}`).join('; '),
@@ -649,6 +659,20 @@ function resumeCard() {
   $('#resume-info').textContent = T[ui].resInfo(tx(sec.title), n, m);
   box.classList.remove('hide');
 }
+function lastCard() {
+  const d = loadLast(), box = $('#last');
+  if (!d || !d.ans) { box.classList.add('hide'); return; }
+  const dt = new Date(d.at), p2 = x => String(x).padStart(2, '0');
+  $('#last-info').textContent = T[ui].lastInfo(`${p2(dt.getDate())}.${p2(dt.getMonth() + 1)}.${dt.getFullYear()}`, d.score);
+  box.classList.remove('hide');
+}
+$('#last-go').onclick = () => {
+  const d = loadLast(); if (!d) return;
+  Object.assign(st, { tl: d.tl, mode: d.mode, ans: d.ans || {}, used: d.used || {}, phase: 'done' });
+  ui = st.tl; document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === ui));
+  document.querySelectorAll('[data-t]').forEach(el => { const v = T[ui][el.dataset.t]; if (typeof v === 'string') el.innerHTML = v; });
+  results(true); show('#s-res');
+};
 $('#resume-no').onclick = () => { clearRun(); $('#resume').classList.add('hide'); };
 $('#resume-go').onclick = () => {
   const d = load(); if (!d) return;

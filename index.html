@@ -223,7 +223,7 @@ footer{text-align:center;color:#d9a7b4;font-size:12px;margin-top:22px;line-heigh
       <div class="seg modes" id="f-mode"><button data-v="full" class="on" data-t="mFull">Толук ЖРТ<small>150 суроо · 3 с 35 мүн</small></button><button data-v="short" data-t="mShort">Кыска вариант<small>75 суроо · 1 с 48 мүн</small></button></div>
       <label data-t="fFill">Жоопторду кантип белгилейсиз</label>
       <div class="seg modes" id="f-fill"><button data-v="sheet" class="on" data-t="fSheet">Жооп барагында<small>ЖРТдагыдай</small></button><button data-v="tap" data-t="fTap">Суроонун ичинде<small>жөнөкөй</small></button></div>
-      <div class="agree"><input type="checkbox" id="f-ok"><span data-t="agree">Маалыматтарымды NOVA Up менеджери мени менен байланышуу үчүн колдонушуна макулмун.</span></div>
+      <div class="agree"><input type="checkbox" id="f-ok"><span data-t="agree">Атым, номерим, классым, шаарым жана тесттин жыйынтыгы NOVA Up тарабынан мени менен байланышуу үчүн иштетилишине, анын ичинде Google жана Telegram кызматтарында сакталышына макулмун. <a href="privacy.html#ky" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Жеке маалыматтар саясаты</a>. 14 жашка чыга элек болсом, ата-энем макулдук берди.</span></div>
       <div class="err" id="f-err"></div>
       <button class="btn" id="f-go" data-t="start">Тестти баштоо →</button>
     </div>
@@ -327,7 +327,7 @@ const T = {
     formTitle: 'Тестти баштоо үчүн анкетаны толтуруңуз', formSub: 'Жыйынтыкты жана каталардын талдоосун менеджер WhatsApp аркылуу жөнөтөт.',
     fName: 'Атыңыз', fPhone: 'Телефон номериңиз (WhatsApp)', fClass: 'Канчанчы класстасыз?', grad: 'Бүтүрдүм', fRegion: 'Облус', fCity: 'Шаар / айыл', fLang: 'Тест тили',
     loading: 'Жүктөлүүдө…', netErr: 'Байланыш начар: суроолор жүктөлгөн жок. Интернетти текшерип, баскычты кайра басыңыз.',
-    agree: 'Маалыматтарымды NOVA Up менеджери мени менен байланышуу үчүн колдонушуна макулмун.', start: 'Тестти баштоо →',
+    agree: 'Атым, номерим, классым, шаарым жана тесттин жыйынтыгы NOVA Up тарабынан мени менен байланышуу үчүн иштетилишине, анын ичинде Google жана Telegram кызматтарында сакталышына макулмун. <a href="privacy.html#ky" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Жеке маалыматтар саясаты</a>. 14 жашка чыга элек болсом, ата-энем макулдук берди.', start: 'Тестти баштоо →',
     errName: 'Атыңызды жазыңыз', errPhone: 'Туура номер жазыңыз (мисалы, 0700 123 456)', errClass: 'Классты тандаңыз', errRegion: 'Облусту тандаңыз', errCity: 'Шаарды же айылды жазыңыз', errLang: 'Тест тилин тандаңыз', errOk: 'Макулдукту белгилеңиз',
     step: (i, n) => `${n} бөлүмдүн ${i}-бөлүмү`, noBack: 'Убакыт бүткөндө кийинки бөлүм өзү ачылат. Чыныгы ЖРТдей эле мурунку бөлүмгө кайтууга болбойт. Бөлүмдүн ичинде суроолордун ортосунда эркин жылсаңыз болот.', begin: 'Баштадык',
     qnum: (i, n) => `${n} суроонун ${i}-суроосу`, part1: '1-бөлүк · салыштыруу', part2: '2-бөлүк · маселелер', prev: '← Артка', next: 'Кийинки →', finishSec: 'Бөлүмдү бүтүрүү',
@@ -357,7 +357,7 @@ const T = {
     formTitle: 'Заполните анкету, чтобы начать тест', formSub: 'Результат и разбор ошибок менеджер пришлёт в WhatsApp.',
     fName: 'Ваше имя', fPhone: 'Номер телефона (WhatsApp)', fClass: 'В каком вы классе?', grad: 'Выпускник', fRegion: 'Область', fCity: 'Город / село', fLang: 'Язык теста',
     loading: 'Загрузка…', netErr: 'Слабая связь: вопросы не загрузились. Проверьте интернет и нажмите кнопку ещё раз.',
-    agree: 'Согласен(на), что менеджер NOVA Up свяжется со мной по указанным данным.', start: 'Начать тест →',
+    agree: 'Согласен(на) на обработку моих данных (имя, номер, класс, город, результат теста) NOVA Up для связи со мной, в том числе на их хранение в Google и Telegram. <a href="privacy.html#ru" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Политика персональных данных</a>. Если мне нет 14 лет, согласие дал родитель.', start: 'Начать тест →',
     errName: 'Напишите имя', errPhone: 'Укажите верный номер (например, 0700 123 456)', errClass: 'Выберите класс', errRegion: 'Выберите область', errCity: 'Укажите город или село', errLang: 'Выберите язык теста', errOk: 'Отметьте согласие',
     step: (i, n) => `Раздел ${i} из ${n}`, noBack: 'Когда время выйдет, откроется следующий раздел. Как на настоящем ОРТ, вернуться к прошлому разделу нельзя. Внутри раздела можно свободно переходить между вопросами.', begin: 'Начать',
     qnum: (i, n) => `Вопрос ${i} из ${n}`, part1: 'Часть I · сравнение', part2: 'Часть II · задачи', prev: '← Назад', next: 'Далее →', finishSec: 'Завершить раздел',
@@ -469,6 +469,7 @@ function show(id) {
 function sendLead(extra) {
   const data = Object.assign({}, st.lead, extra, { page: location.href, ts: new Date().toISOString() });
   try { const all = JSON.parse(localStorage.getItem('ort_leads') || '[]'); all.push(data); localStorage.setItem('ort_leads', JSON.stringify(all)); } catch (e) {}
+  if (window.leadHook && window.leadHook(data)) return;  // внутри Telegram-бота заявка идёт через бота
   if (!LEAD_URL) return;
   try { fetch(LEAD_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) }).catch(function () {}); } catch (e) {}
 }

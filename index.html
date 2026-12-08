@@ -328,7 +328,7 @@ const T = {
     fName: 'Атыңыз', fPhone: 'Телефон номериңиз (WhatsApp)', fClass: 'Канчанчы класстасыз?', grad: 'Бүтүрдүм', fRegion: 'Облус', fCity: 'Шаар / айыл', fLang: 'Тест тили',
     loading: 'Жүктөлүүдө…', netErr: 'Байланыш начар: суроолор жүктөлгөн жок. Интернетти текшерип, баскычты кайра басыңыз.',
     agree: 'Атым, номерим, классым, шаарым жана тесттин жыйынтыгы NOVA Up тарабынан мени менен байланышуу үчүн иштетилишине, анын ичинде Google жана Telegram кызматтарында сакталышына макулмун. <a href="privacy.html#ky" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Жеке маалыматтар саясаты</a>. 14 жашка чыга элек болсом, ата-энем макулдук берди.', start: 'Тестти баштоо →',
-    errName: 'Атыңызды жазыңыз', errPhone: 'Туура номер жазыңыз (мисалы, 0700 123 456)', errClass: 'Классты тандаңыз', errRegion: 'Облусту тандаңыз', errCity: 'Шаарды же айылды жазыңыз', errLang: 'Тест тилин тандаңыз', errOk: 'Макулдукту белгилеңиз',
+    errName: 'Атыңызды жазыңыз', errPhone: 'Туура номер жазыңыз (мисалы, 0700 123 456 же +7 900 123 45 67)', errClass: 'Классты тандаңыз', errRegion: 'Облусту тандаңыз', errCity: 'Шаарды же айылды жазыңыз', errLang: 'Тест тилин тандаңыз', errOk: 'Макулдукту белгилеңиз',
     step: (i, n) => `${n} бөлүмдүн ${i}-бөлүмү`, noBack: 'Убакыт бүткөндө кийинки бөлүм өзү ачылат. Чыныгы ЖРТдей эле мурунку бөлүмгө кайтууга болбойт. Бөлүмдүн ичинде суроолордун ортосунда эркин жылсаңыз болот.', begin: 'Баштадык',
     qnum: (i, n) => `${n} суроонун ${i}-суроосу`, part1: '1-бөлүк · салыштыруу', part2: '2-бөлүк · маселелер', prev: '← Артка', next: 'Кийинки →', finishSec: 'Бөлүмдү бүтүрүү',
     confirmSec: n => (n ? `Жооп берилбеген суроолор: ${n}. ` : '') + 'Бөлүмдү бүтүрөсүзбү? Кайра кайтууга болбойт. Ырастоо үчүн дагы бир жолу басыңыз.', confirmBtn: 'Ооба, бүтүрөм',
@@ -358,7 +358,7 @@ const T = {
     fName: 'Ваше имя', fPhone: 'Номер телефона (WhatsApp)', fClass: 'В каком вы классе?', grad: 'Выпускник', fRegion: 'Область', fCity: 'Город / село', fLang: 'Язык теста',
     loading: 'Загрузка…', netErr: 'Слабая связь: вопросы не загрузились. Проверьте интернет и нажмите кнопку ещё раз.',
     agree: 'Согласен(на) на обработку моих данных (имя, номер, класс, город, результат теста) NOVA Up для связи со мной, в том числе на их хранение в Google и Telegram. <a href="privacy.html#ru" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Политика персональных данных</a>. Если мне нет 14 лет, согласие дал родитель.', start: 'Начать тест →',
-    errName: 'Напишите имя', errPhone: 'Укажите верный номер (например, 0700 123 456)', errClass: 'Выберите класс', errRegion: 'Выберите область', errCity: 'Укажите город или село', errLang: 'Выберите язык теста', errOk: 'Отметьте согласие',
+    errName: 'Напишите имя', errPhone: 'Укажите верный номер (например, 0700 123 456 или +7 900 123 45 67)', errClass: 'Выберите класс', errRegion: 'Выберите область', errCity: 'Укажите город или село', errLang: 'Выберите язык теста', errOk: 'Отметьте согласие',
     step: (i, n) => `Раздел ${i} из ${n}`, noBack: 'Когда время выйдет, откроется следующий раздел. Как на настоящем ОРТ, вернуться к прошлому разделу нельзя. Внутри раздела можно свободно переходить между вопросами.', begin: 'Начать',
     qnum: (i, n) => `Вопрос ${i} из ${n}`, part1: 'Часть I · сравнение', part2: 'Часть II · задачи', prev: '← Назад', next: 'Далее →', finishSec: 'Завершить раздел',
     confirmSec: n => (n ? `Без ответа: ${n}. ` : '') + 'Завершить раздел? Вернуться к нему будет нельзя. Нажмите ещё раз, чтобы подтвердить.', confirmBtn: 'Да, завершить',
@@ -467,6 +467,7 @@ function show(id) {
 }
 
 function sendLead(extra) {
+  if (!st.lead || !st.lead.name || String(st.lead.phone || '').replace(/\D/g, '').length < 9) return;  // без анкеты заявку не шлём
   const data = Object.assign({}, st.lead, extra, { page: location.href, ts: new Date().toISOString() });
   try { const all = JSON.parse(localStorage.getItem('ort_leads') || '[]'); all.push(data); localStorage.setItem('ort_leads', JSON.stringify(all)); } catch (e) {}
   if (window.leadHook && window.leadHook(data)) return;  // внутри Telegram-бота заявка идёт через бота
@@ -478,7 +479,10 @@ $('#f-go').onclick = () => {
   if ($('#f-go').classList.contains('wait')) return;
   const t = T[ui], name = $('#f-name').value.trim(), digits = $('#f-phone').value.replace(/\D/g, '');
   const cls = segVal('#f-class'), reg = $('#f-region').value, city = $('#f-city').value.trim(), tl = segVal('#f-tlang');
-  const err = !name ? t.errName : (digits.length < 9 || digits.length > 12) ? t.errPhone : !cls ? t.errClass : !reg ? t.errRegion : !city ? t.errCity : !tl ? t.errLang : !$('#f-ok').checked ? t.errOk : '';
+  const letters = v => (v.match(/\p{L}/gu) || []).length;
+  const okName = letters(name) >= 2 && !/\d/.test(name);
+  const okPhone = digits.length >= 9 && digits.length <= 15 && !/^(\d)\1+$/.test(digits) && !['123456789','1234567890','0123456789','987654321'].some(x => digits.endsWith(x));
+  const err = !okName ? t.errName : !okPhone ? t.errPhone : !cls ? t.errClass : !reg ? t.errRegion : letters(city) < 2 ? t.errCity : !tl ? t.errLang : !$('#f-ok').checked ? t.errOk : '';
   $('#f-err').textContent = err; if (err) return;
   st.lead = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name, phone: $('#f-phone').value.trim(), class: cls, region: reg, city, test_lang: tl };
   st.tl = tl; st.mode = segVal('#f-mode') || 'full'; st.fill = segVal('#f-fill') || 'sheet';
